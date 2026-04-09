@@ -1,64 +1,49 @@
-// Color palette
+// Color palette — M3 Ocean Theme
 
 export const Colors = {
   // Global / Shared Colors
-  primary: "#4fc3f7",
-  primaryDark: "#0288d1",
+  primary: "#2ddbde",
+  primaryContainer: "#007577",
+  onPrimary: "#003738",
   success: "#00c853",
-  danger: "#ff5252",
-  warning: "#cc475a",
-  borderFocused: "#4fc3f7",
+  error: "#ffb4ab",
 
   // Dark Theme Mode
   dark: {
-    background: "#0c1929",
-    backgroundSecondary: "rgba(0,0,0,0.2)",
-    backgroundCard: "rgba(255,255,255,0.08)",
-    backgroundModal: "#1a2540",
-    backgroundInput: "rgba(255,255,255,0.08)",
-    backgroundSuggestion: "#1a3a5c",
-    text: "#fff",
-    title: "#fff",
-    textSecondary: "rgba(255,255,255,0.7)",
-    textMuted: "rgba(255,255,255,0.6)",
-    textDisabled: "rgba(255,255,255,0.4)",
-    placeholder: "rgba(255,255,255,0.4)",
-    border: "rgba(255,255,255,0.1)",
-    borderLight: "rgba(255,255,255,0.15)",
-    navBackground: "#201e2b",
-    iconColor: "#9595a5",
-    iconColorFocused: "#fff",
-    uiBackground: "#2f2b3d",
-    dangerLight: "rgba(255,82,82,0.3)",
-    dangerBackground: "rgba(255,82,82,0.1)",
-    inputFocusedBackground: "rgba(79,195,247,0.1)",
-    unitActiveBackground: "rgba(79,195,247,0.2)",
+    background: "#0a141c",
+    onBackground: "#d9e4ef",
+    surface: "#0a141c",
+    surfaceContainer: "#172129",
+    surfaceContainerHigh: "#212b34",
+    surfaceContainerHighest: "#2c363f",
+    onSurface: "#d9e4ef",
+    onSurfaceVariant: "#bec8ce",
+    outline: "#899297",
+    outlineVariant: "#3f484d",
+    error: "#ffb4ab",
+    errorContainer: "#93000a",
+    overlay: "rgba(0,0,0,0.6)",
+    glass: "rgba(44,54,63,0.4)",
+    glassBorder: "rgba(45,219,222,0.15)",
   },
 
   // Light Theme Mode
   light: {
     background: "#f0f4f8",
-    backgroundSecondary: "rgba(0,0,0,0.05)",
-    backgroundCard: "#ffffff",
-    backgroundModal: "#ffffff",
-    backgroundInput: "#ffffff",
-    backgroundSuggestion: "#e1f5fe",
-    text: "#1a2b3c",
-    title: "#201e2b",
-    textSecondary: "rgba(26,43,60,0.7)",
-    textMuted: "rgba(26,43,60,0.5)",
-    textDisabled: "rgba(26,43,60,0.3)",
-    placeholder: "rgba(26,43,60,0.3)",
-    border: "rgba(0,0,0,0.1)",
-    borderLight: "rgba(0,0,0,0.05)",
-    navBackground: "#e8e7ef",
-    iconColor: "#686477",
-    iconColorFocused: "#201e2b",
-    uiBackground: "#d6d5e1",
-    dangerLight: "rgba(255,82,82,0.1)",
-    dangerBackground: "rgba(255,82,82,0.05)",
-    inputFocusedBackground: "rgba(79,195,247,0.05)",
-    unitActiveBackground: "rgba(79,195,247,0.15)",
+    onBackground: "#1a2b3c",
+    surface: "#ffffff",
+    surfaceContainer: "#f5f5f5",
+    surfaceContainerHigh: "#eeeeee",
+    surfaceContainerHighest: "#e0e0e0",
+    onSurface: "#1a2b3c",
+    onSurfaceVariant: "rgba(26,43,60,0.7)",
+    outline: "rgba(26,43,60,0.3)",
+    outlineVariant: "rgba(0,0,0,0.1)",
+    error: "#ff5252",
+    errorContainer: "rgba(255,82,82,0.1)",
+    overlay: "rgba(0,0,0,0.5)",
+    glass: "rgba(255,255,255,0.6)",
+    glassBorder: "rgba(79,195,247,0.15)",
   },
 };
 
@@ -93,13 +78,25 @@ export const typography = {
     semibold: "600" as const,
     bold: "700" as const,
   },
+
+  // Font families
+  families: {
+    headline: "SpaceGrotesk_700Bold",
+    body: "Manrope_400Regular",
+    bodyMedium: "Manrope_500Medium",
+    bodySemiBold: "Manrope_600SemiBold",
+    bodyBold: "Manrope_700Bold",
+  },
 };
 
 // Border radii
 export const radii = {
-  sm: 10,
+  sm: 8,
   md: 12,
   lg: 16,
+  xl: 24,
+  "2xl": 28,
+  "3xl": 32,
 };
 
 // Shadows

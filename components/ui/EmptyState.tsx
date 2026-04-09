@@ -23,11 +23,11 @@ export default function EmptyState({
         <Ionicons
           name={icon}
           size={40}
-          color={colors.foregroundMuted}
+          color={colors.outline}
           style={{ marginBottom: 12 }}
         />
       )}
-      <Text variant="body" className="text-foreground-muted text-center">
+      <Text variant="body" className="text-on-surface-variant text-center">
         {message}
       </Text>
     </View>

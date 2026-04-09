@@ -23,7 +23,7 @@ export default function IconButton({
   accessibilityLabel,
 }: IconButtonProps) {
   const colors = useThemeColors();
-  const resolvedColor = color ?? colors.foreground;
+  const resolvedColor = color ?? colors.onSurface;
 
   return (
     <Pressable

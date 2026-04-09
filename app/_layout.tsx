@@ -2,6 +2,19 @@ import "@/global.css";
 import { SafeAreaView, SafeAreaProvider } from "react-native-safe-area-context";
 import React from "react";
 import { Stack } from "expo-router";
+import { GestureHandlerRootView } from "react-native-gesture-handler";
+import { BottomSheetModalProvider } from "@gorhom/bottom-sheet";
+import {
+  useFonts,
+  SpaceGrotesk_400Regular,
+  SpaceGrotesk_700Bold,
+} from "@expo-google-fonts/space-grotesk";
+import {
+  Manrope_400Regular,
+  Manrope_500Medium,
+  Manrope_600SemiBold,
+  Manrope_700Bold,
+} from "@expo-google-fonts/manrope";
 
 import { AuthProvider, useAuth } from "@/context/AuthContext";
 import { DataProvider } from "@/context/DataContext";
@@ -76,16 +89,31 @@ function RootNavigator() {
 }
 
 const RootLayout = () => {
+  const [fontsLoaded] = useFonts({
+    SpaceGrotesk_400Regular,
+    SpaceGrotesk_700Bold,
+    Manrope_400Regular,
+    Manrope_500Medium,
+    Manrope_600SemiBold,
+    Manrope_700Bold,
+  });
+
+  if (!fontsLoaded) return null;
+
   return (
-    <AuthProvider>
-      <DataProvider>
-        <SafeAreaProvider>
-          <SafeAreaView className="flex-1 bg-background">
-            <RootNavigator />
-          </SafeAreaView>
-        </SafeAreaProvider>
-      </DataProvider>
-    </AuthProvider>
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <BottomSheetModalProvider>
+        <AuthProvider>
+          <DataProvider>
+            <SafeAreaProvider>
+              <SafeAreaView className="flex-1 bg-background">
+                <RootNavigator />
+              </SafeAreaView>
+            </SafeAreaProvider>
+          </DataProvider>
+        </AuthProvider>
+      </BottomSheetModalProvider>
+    </GestureHandlerRootView>
   );
 };
 

@@ -58,16 +58,16 @@ export default function TrainingViewMode({
       <Text variant="headline" className="mb-1">
         {name || "Untitled Training"}
       </Text>
-      <Text variant="body-sm" className="text-foreground-muted">
+      <Text variant="body-sm" className="text-on-surface-variant">
         {[daysStr, formattedDate].filter(Boolean).join(" · ")}
       </Text>
       {teamName && (
-        <Text variant="body-sm" className="text-foreground-secondary mt-1">
+        <Text variant="body-sm" className="text-on-surface-variant mt-1">
           {teamName}
         </Text>
       )}
       {notes && (
-        <Text variant="body-sm" className="text-foreground-muted italic mt-1">
+        <Text variant="body-sm" className="text-on-surface-variant italic mt-1">
           {notes}
         </Text>
       )}
@@ -77,7 +77,7 @@ export default function TrainingViewMode({
       {/* Exercise section */}
       <View className="flex-row items-center justify-between mb-2">
         <Text variant="title">Exercises</Text>
-        <Text variant="body-sm" className="text-foreground-muted">
+        <Text variant="body-sm" className="text-on-surface-variant">
           {exercises.length} exercise{exercises.length !== 1 ? "s" : ""}
         </Text>
       </View>

@@ -8,5 +8,5 @@ import { useColorScheme } from "react-native";
 export default function FireIcon({ size = 24, color }: { size?: number; color?: string }) {
   const theme = Colors[useColorScheme() ?? "light"];
   // Apply the text color to be theme.text
-  return <FontAwesome5 name="fire-alt" size={size} color={color ?? theme.text} />;
+  return <FontAwesome5 name="fire-alt" size={size} color={color ?? theme.onSurface} />;
 }

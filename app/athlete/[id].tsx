@@ -134,13 +134,13 @@ export default function AthleteDetail() {
               </Text>
               <View className="flex-row gap-4 mt-1">
                 <View>
-                  <Text variant="label-sm" className="text-foreground-muted">
+                  <Text variant="label-sm" className="text-on-surface-variant">
                     Age
                   </Text>
                   <Text variant="body">{athlete.Age ?? "—"}</Text>
                 </View>
                 <View>
-                  <Text variant="label-sm" className="text-foreground-muted">
+                  <Text variant="label-sm" className="text-on-surface-variant">
                     Group
                   </Text>
                   <Text variant="body">{teamName || "—"}</Text>
@@ -218,7 +218,7 @@ export default function AthleteDetail() {
                 <Text variant="body" className="font-medium">
                   {item.Stroke}
                 </Text>
-                <Text variant="body-sm" className="text-foreground-muted">
+                <Text variant="body-sm" className="text-on-surface-variant">
                   {item.Distance} {item["Distance Unit"]}
                 </Text>
               </View>
@@ -226,7 +226,7 @@ export default function AthleteDetail() {
                 <Text variant="body" className="font-semibold text-primary">
                   {formatTime(item.Time)}
                 </Text>
-                <Text variant="body-sm" className="text-foreground-muted">
+                <Text variant="body-sm" className="text-on-surface-variant">
                   {formatDateShort(item.created_at)}
                 </Text>
               </View>

@@ -80,12 +80,12 @@ export default function ExerciseRow({
         disabled={readOnly}
         accessibilityRole="button"
         accessibilityLabel={`Edit ${exercise.name || `Exercise ${index + 1}`}`}
-        className="border border-border rounded-lg p-3 mb-2 bg-background-card"
+        className="border border-outline-variant rounded-lg p-3 mb-2 bg-surface-container"
       >
         <View className="flex-row items-center justify-between">
           <View className="flex-1 gap-1">
             <View className="flex-row items-center gap-2">
-              <Text className="font-semibold text-foreground">
+              <Text className="font-semibold text-on-surface">
                 {exercise.name || `Exercise ${index + 1}`}
               </Text>
               {exercise.energySystem && (
@@ -96,9 +96,9 @@ export default function ExerciseRow({
                 </View>
               )}
             </View>
-            {setDisplay && <Text className="text-foreground-secondary">{setDisplay}</Text>}
+            {setDisplay && <Text className="text-on-surface-variant">{setDisplay}</Text>}
             {exercise.note ? (
-              <Text variant="body-sm" className="text-foreground-muted italic">
+              <Text variant="body-sm" className="text-on-surface-variant italic">
                 {exercise.note}
               </Text>
             ) : null}
@@ -107,7 +107,7 @@ export default function ExerciseRow({
           {/* Computed columns */}
           <View className="items-end gap-0.5">
             <Text className="font-medium">{exerciseTotalDist}</Text>
-            <Text variant="body-sm" className="text-foreground-muted">
+            <Text variant="body-sm" className="text-on-surface-variant">
               ({rollingDistance})
             </Text>
           </View>
@@ -115,7 +115,7 @@ export default function ExerciseRow({
             <Text className="font-medium">
               {exerciseTotalTime > 0 ? formatTime(exerciseTotalTime) : "--"}
             </Text>
-            <Text variant="body-sm" className="text-foreground-muted">
+            <Text variant="body-sm" className="text-on-surface-variant">
               ({rollingTime > 0 ? formatTime(rollingTime) : "--"})
             </Text>
           </View>
@@ -126,14 +126,14 @@ export default function ExerciseRow({
 
   // Editing view — full inputs
   return (
-    <View className="border border-border rounded-lg p-3 mb-2 gap-2">
+    <View className="border border-outline-variant rounded-lg p-3 mb-2 gap-2">
       <View className="flex-row items-center justify-between">
         <Text variant="label-sm" className="opacity-60">
           Exercise {index + 1}
         </Text>
         <View className="flex-row gap-1">
           <Pressable onPress={onDelete} hitSlop={8}>
-            <Ionicons name="trash-outline" size={18} color={colors.danger} />
+            <Ionicons name="trash-outline" size={18} color={colors.error} />
           </Pressable>
         </View>
       </View>
@@ -151,7 +151,7 @@ export default function ExerciseRow({
         onSelect={(item) => onUpdate("name", item.Name)}
       />
       {errors.name && (
-        <Text variant="body-sm" className="text-danger ml-1">
+        <Text variant="body-sm" className="text-error ml-1">
           {errors.name}
         </Text>
       )}
@@ -185,7 +185,7 @@ export default function ExerciseRow({
             onSelect={(item) => onUpdate("distance", item.Name)}
           />
           {errors.distance && (
-            <Text variant="body-sm" className="text-danger ml-1">
+            <Text variant="body-sm" className="text-error ml-1">
               {errors.distance}
             </Text>
           )}

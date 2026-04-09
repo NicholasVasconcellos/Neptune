@@ -1,13 +1,11 @@
-import { useState, useEffect, forwardRef } from "react";
+import { useState, useEffect, forwardRef, useCallback } from "react";
 import {
   View,
-  ScrollView,
   TextInput as RNTextInput,
-  Pressable,
   Platform,
   Keyboard,
 } from "react-native";
-import { Text, Chip } from "./ui";
+import { Text, Chip, BottomSheetPicker } from "./ui";
 import { useThemeColors } from "@/hooks/useThemeColors";
 
 interface TypeaheadProps {
@@ -41,34 +39,16 @@ const Typeahead = forwardRef<RNTextInput, TypeaheadProps>(
   ) => {
     const colors = useThemeColors();
     const [inputValue, setInputValue] = useState(value ?? "");
+    const [sheetVisible, setSheetVisible] = useState(false);
+    const [isNew, setIsNew] = useState(false);
+    const [hasNoMatch, setHasNoMatch] = useState(false);
 
     useEffect(() => {
       if (value !== undefined) setInputValue(value);
     }, [value]);
 
-    const [filteredArray, setFilteredArray] = useState<Record<string, any>[]>(
-      [],
-    );
-    const [isDisplayed, setIsDisplayed] = useState(false);
-    const [isNew, setIsNew] = useState(false);
-    const [hasNoMatch, setHasNoMatch] = useState(false);
-
-    // Close dropdown when keyboard hides (e.g. tapping outside, scrolling)
-    useEffect(() => {
-      if (!isDisplayed) return;
-      const event =
-        Platform.OS === "ios" ? "keyboardWillHide" : "keyboardDidHide";
-      const sub = Keyboard.addListener(event, () => {
-        setIsDisplayed(false);
-      });
-      return () => sub.remove();
-    }, [isDisplayed]);
-
     const onFocus = () => {
-      if (showOnEmpty && (!inputValue || inputValue.trim() === "")) {
-        setFilteredArray(array);
-        setIsDisplayed(array.length > 0);
-      }
+      setSheetVisible(true);
     };
 
     const onChangeText = (currText: string) => {
@@ -76,13 +56,6 @@ const Typeahead = forwardRef<RNTextInput, TypeaheadProps>(
       onChangeTextProp?.(currText);
 
       if (!currText || currText.trim() === "") {
-        if (showOnEmpty) {
-          setFilteredArray(array);
-          setIsDisplayed(array.length > 0);
-        } else {
-          setFilteredArray([]);
-          setIsDisplayed(false);
-        }
         setIsNew(false);
         setHasNoMatch(false);
         return;
@@ -90,42 +63,40 @@ const Typeahead = forwardRef<RNTextInput, TypeaheadProps>(
 
       const currTextLower = currText.toLowerCase();
       let exactMatch = false;
-      const currArray = array.filter((entry) => {
+      const matches = array.filter((entry) => {
         const entryLower = entry[propertyName].toLowerCase();
         if (entryLower === currTextLower) exactMatch = true;
         return entryLower.includes(currTextLower);
       });
 
-      setFilteredArray(currArray);
       setIsNew(!exactMatch && allowsNew);
-      setHasNoMatch(!exactMatch && !allowsNew && currArray.length === 0);
-
-      if (currArray.length === 0) {
-        setIsDisplayed(false);
-        return;
-      }
-
-      setIsDisplayed(true);
+      setHasNoMatch(!exactMatch && !allowsNew && matches.length === 0);
     };
 
-    const onOptionClick = (item: Record<string, any>) => {
-      setInputValue(item[propertyName]);
-      setIsDisplayed(false);
-      setIsNew(false);
-      onSelect?.(item);
-    };
+    const onOptionSelect = useCallback(
+      (item: Record<string, any>) => {
+        setInputValue(item[propertyName]);
+        setSheetVisible(false);
+        setIsNew(false);
+        onSelect?.(item);
+      },
+      [onSelect, propertyName],
+    );
+
+    const handleSheetSearch = useCallback(
+      (text: string) => {
+        setInputValue(text);
+        onChangeTextProp?.(text);
+      },
+      [onChangeTextProp],
+    );
 
     const borderClass = hasNoMatch
-      ? "border-danger"
-      : isDisplayed
-        ? "border-border-focused"
-        : "border-border";
+      ? "border-error"
+      : "border-outline-variant";
 
     return (
-      <View
-        className={`my-1.5 ${containerClassName ?? ""}`}
-        style={[{ zIndex: isDisplayed ? 10 : 1 }]}
-      >
+      <View className={`my-1.5 ${containerClassName ?? ""}`}>
         <View>
           {formTitle && (
             <Text variant="label-sm" className="mb-1 ml-1">
@@ -133,52 +104,36 @@ const Typeahead = forwardRef<RNTextInput, TypeaheadProps>(
             </Text>
           )}
           <View
-            className={`flex-row items-center rounded-md border ${borderClass} bg-background-input px-3`}
+            className={`flex-row items-center rounded-xl border ${borderClass} bg-glass px-3`}
           >
             <RNTextInput
               ref={ref}
               value={inputValue}
               onChangeText={onChangeText}
               onFocus={onFocus}
-              onBlur={() =>
-                setTimeout(
-                  () => setIsDisplayed(false),
-                  Platform.OS === "ios" ? 300 : 100,
-                )
-              }
               placeholder={placeholderText}
-              placeholderTextColor={colors.placeholder}
-              className="flex-1 py-3 text-sm text-foreground"
+              placeholderTextColor={colors.outline}
+              className="flex-1 py-3 text-sm font-body text-on-surface"
             />
             {isNew && <Chip label="New" compact className="ml-1" />}
           </View>
           {hasNoMatch && (
-            <Text variant="body-sm" className="mt-1 ml-1 text-danger">
+            <Text variant="body-sm" className="mt-1 ml-1 text-error">
               No matching entry
             </Text>
           )}
         </View>
-        {isDisplayed && (
-          <View
-            className="max-h-[200px] rounded-md border border-border mt-1"
-            style={{ backgroundColor: colors.backgroundModal, zIndex: 2 }}
-          >
-            <ScrollView keyboardShouldPersistTaps="handled" nestedScrollEnabled>
-              {filteredArray.map((item) => (
-                <Pressable
-                  key={String(item.id)}
-                  onPress={() => onOptionClick(item)}
-                  className="px-4 py-3 border-b border-border-light"
-                  style={({ pressed }) =>
-                    pressed ? { opacity: 0.7 } : undefined
-                  }
-                >
-                  <Text>{item[propertyName]}</Text>
-                </Pressable>
-              ))}
-            </ScrollView>
-          </View>
-        )}
+        <BottomSheetPicker
+          visible={sheetVisible}
+          onDismiss={() => setSheetVisible(false)}
+          title={formTitle}
+          items={array}
+          propertyName={propertyName}
+          searchValue={inputValue}
+          onSearchChange={handleSheetSearch}
+          onSelect={onOptionSelect}
+          allowsNew={allowsNew}
+        />
       </View>
     );
   },

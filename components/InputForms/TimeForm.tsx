@@ -170,7 +170,7 @@ export default function TimeForm({ onSuccess, initialAthleteId, initialAthleteNa
               }}
             />
             {!!swimmerError && (
-              <Text variant="body-sm" className="text-danger ml-1">
+              <Text variant="body-sm" className="text-error ml-1">
                 {swimmerError}
               </Text>
             )}
@@ -189,7 +189,7 @@ export default function TimeForm({ onSuccess, initialAthleteId, initialAthleteNa
           onSelect={handleStrokeSelect}
         />
         {!!strokeError && (
-          <Text variant="body-sm" className="text-danger ml-1">
+          <Text variant="body-sm" className="text-error ml-1">
             {strokeError}
           </Text>
         )}
@@ -216,7 +216,7 @@ export default function TimeForm({ onSuccess, initialAthleteId, initialAthleteNa
           onSelect={(item) => setDistance(item.Name)}
         />
         {!!distanceError && (
-          <Text variant="body-sm" className="text-danger ml-1">
+          <Text variant="body-sm" className="text-error ml-1">
             {distanceError}
           </Text>
         )}

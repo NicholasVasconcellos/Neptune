@@ -28,7 +28,7 @@ export default function FAB({
       onPress={onPress}
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel ?? label}
-      className={`flex-row items-center gap-2 rounded-2xl bg-primary px-4 py-3.5 shadow-lg ${className}`}
+      className={`flex-row items-center gap-2 rounded-2xl bg-primary px-4 py-3.5 shadow-lg shadow-primary/20 ${className}`}
       style={({ pressed }) => (pressed ? { opacity: 0.85 } : undefined)}
     >
       <Ionicons name={icon} size={22} color={colors.onPrimary} />

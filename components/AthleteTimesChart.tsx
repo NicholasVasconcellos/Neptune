@@ -59,20 +59,20 @@ export default function AthleteTimesChart({
 
   const chartConfig = useMemo(
     () => ({
-      backgroundGradientFrom: colors.backgroundCard,
+      backgroundGradientFrom: colors.surfaceContainer,
       backgroundGradientFromOpacity: 1,
-      backgroundGradientTo: colors.backgroundCard,
+      backgroundGradientTo: colors.surfaceContainer,
       backgroundGradientToOpacity: 1,
       decimalPlaces: 0,
       color: (opacity = 1) => hexToRgba(colors.primary, opacity),
-      labelColor: (opacity = 1) => hexToRgba(colors.foreground, opacity),
+      labelColor: (opacity = 1) => hexToRgba(colors.onSurface, opacity),
       propsForDots: {
         r: "4",
         strokeWidth: "2",
-        stroke: Colors.primaryDark,
+        stroke: Colors.primaryContainer,
       },
       propsForBackgroundLines: {
-        stroke: colors.border,
+        stroke: colors.outlineVariant,
       },
       fillShadowGradientFrom: colors.primary,
       fillShadowGradientFromOpacity: 0.2,

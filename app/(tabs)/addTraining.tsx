@@ -130,7 +130,7 @@ function TrainingListView({
           <Pressable
             onPress={() => onEdit(item)}
             onLongPress={() => onDelete(item)}
-            className="px-4 py-3 border-b border-border-light"
+            className="px-4 py-3 border-b border-outline-variant"
           >
             <View className="flex-row items-center justify-between">
               <Text className="font-semibold flex-1">{item.Name ?? "Untitled"}</Text>
@@ -141,19 +141,19 @@ function TrainingListView({
                 }}
                 hitSlop={8}
               >
-                <Ionicons name="share-outline" size={18} color={colors.foregroundMuted} />
+                <Ionicons name="share-outline" size={18} color={colors.onSurfaceVariant} />
               </Pressable>
             </View>
             <View className="flex-row gap-3 mt-1">
               {item.Date && (
-                <Text variant="body-sm" className="text-foreground-muted">
+                <Text variant="body-sm" className="text-on-surface-variant">
                   {item.Date}
                 </Text>
               )}
               {item.Notes && (
                 <Text
                   variant="body-sm"
-                  className="text-foreground-muted"
+                  className="text-on-surface-variant"
                   numberOfLines={1}
                 >
                   {item.Notes}
@@ -185,16 +185,16 @@ function TrainingListView({
           <View className="gap-3">
             <View className="gap-1">
               {selectedTraining?.Date && (
-                <Text variant="body-sm" className="text-foreground-muted">
+                <Text variant="body-sm" className="text-on-surface-variant">
                   Date: {selectedTraining.Date}
                 </Text>
               )}
               {selectedTraining?.Notes && (
-                <Text variant="body-sm" className="text-foreground-muted">
+                <Text variant="body-sm" className="text-on-surface-variant">
                   Notes: {selectedTraining.Notes}
                 </Text>
               )}
-              <Text variant="body-sm" className="text-foreground-muted">
+              <Text variant="body-sm" className="text-on-surface-variant">
                 {selectedExercises.length} exercise{selectedExercises.length !== 1 ? "s" : ""}
               </Text>
             </View>
@@ -703,7 +703,7 @@ const AddTraining = () => {
   if (view === "view") {
     return (
       <View className="flex-1 bg-background">
-        <View className="flex-row items-center justify-between px-4 py-2 border-b border-border-light">
+        <View className="flex-row items-center justify-between px-4 py-2 border-b border-outline-variant">
           <Pressable
             onPress={() => {
               setEditingTrainingId(null);
@@ -743,14 +743,14 @@ const AddTraining = () => {
   return (
     <View className="flex-1 bg-background">
       {/* Top bar */}
-      <View className="flex-row items-center justify-between px-4 py-2 border-b border-border-light">
+      <View className="flex-row items-center justify-between px-4 py-2 border-b border-outline-variant">
         {view === "edit" ? (
           <Pressable
             onPress={confirmDiscard}
             className="flex-row items-center gap-1"
           >
-            <Ionicons name="trash-outline" size={20} color={colors.danger} />
-            <Text className="text-danger">Discard</Text>
+            <Ionicons name="trash-outline" size={20} color={colors.error} />
+            <Text className="text-error">Discard</Text>
           </Pressable>
         ) : (
           <Pressable
@@ -846,7 +846,7 @@ const AddTraining = () => {
           </View>
           <Pressable
             onPress={() => setShowDatePicker((prev) => !prev)}
-            className="border border-border rounded-md px-3 py-2.5"
+            className="border border-outline-variant rounded-xl px-3 py-2.5"
           >
             <Text>{formattedDate}</Text>
           </Pressable>
@@ -891,7 +891,7 @@ const AddTraining = () => {
             >
               <Pressable
                 className="self-stretch mx-4 rounded-xl overflow-hidden"
-                style={{ backgroundColor: colors.backgroundModal }}
+                style={{ backgroundColor: colors.surfaceContainerHigh }}
               >
                 <DateTimePicker
                   value={date}
@@ -946,7 +946,7 @@ const AddTraining = () => {
         <View className="flex-row items-center justify-between mb-2">
           <Text variant="title">Exercises</Text>
           {exercises.length > 0 && (
-            <Text variant="body-sm" className="text-foreground-muted">
+            <Text variant="body-sm" className="text-on-surface-variant">
               {exercises.length} exercise{exercises.length !== 1 ? "s" : ""}
             </Text>
           )}

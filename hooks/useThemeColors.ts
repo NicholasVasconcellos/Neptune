@@ -3,7 +3,7 @@ import { Colors } from "@/Styles/Theme";
 
 /**
  * Returns resolved theme colors for use in native props (icon color, tabBarStyle, etc.)
- * where CSS variables like var(--color-foreground) cannot be used.
+ * where CSS variables like var(--color-on-surface) cannot be used.
  *
  * For className-based styling, continue using Tailwind classes directly.
  */
@@ -12,18 +12,19 @@ export function useThemeColors() {
   const theme = Colors[scheme];
 
   return {
-    foreground: theme.text,
-    foregroundMuted: theme.textMuted,
-    foregroundDisabled: theme.textDisabled,
+    onSurface: theme.onSurface,
+    onSurfaceVariant: theme.onSurfaceVariant,
+    outline: theme.outline,
+    outlineVariant: theme.outlineVariant,
     background: theme.background,
-    backgroundCard: theme.backgroundCard,
-    backgroundModal: theme.backgroundModal,
-    placeholder: theme.placeholder,
-    border: theme.border,
+    surfaceContainer: theme.surfaceContainer,
+    surfaceContainerHigh: theme.surfaceContainerHigh,
     primary: Colors.primary,
-    danger: Colors.danger,
+    error: theme.error,
     success: Colors.success,
-    onPrimary: "#ffffff",
-    overlay: scheme === "dark" ? "rgba(0,0,0,0.6)" : "rgba(0,0,0,0.5)",
+    onPrimary: Colors.onPrimary,
+    overlay: theme.overlay,
+    glass: theme.glass,
+    glassBorder: theme.glassBorder,
   };
 }

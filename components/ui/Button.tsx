@@ -46,7 +46,7 @@ export default function Button({
     : undefined;
 
   const baseClass = isContained || isOutlined
-    ? "rounded-lg px-6 py-3"
+    ? "rounded-full px-6 py-3"
     : "px-4 py-2";
 
   return (

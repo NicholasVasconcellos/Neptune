@@ -51,9 +51,9 @@ export default function Snackbar({
     >
       <View
         className={`rounded-lg px-4 py-3 ${className}`}
-        style={{ backgroundColor: colors.foreground }}
+        style={{ backgroundColor: colors.surfaceContainerHigh }}
       >
-        <Text className="text-sm" style={{ color: colors.background }}>
+        <Text className="text-sm text-on-surface">
           {children}
         </Text>
       </View>

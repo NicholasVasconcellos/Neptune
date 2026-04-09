@@ -27,7 +27,7 @@ export default function Chip({
 
   const selectedClass = selected
     ? "bg-primary/20 border-primary"
-    : "bg-background-card border-border";
+    : "bg-surface-container border-outline-variant";
 
   const padding = compact ? "px-2.5 py-1" : "px-3.5 py-1.5";
 
@@ -41,7 +41,7 @@ export default function Chip({
     >
       <Text
         variant="body-sm"
-        className={selected ? "text-primary font-medium" : "text-foreground"}
+        className={selected ? "text-primary font-medium" : "text-on-surface"}
       >
         {label ?? children}
       </Text>
@@ -52,7 +52,7 @@ export default function Chip({
           accessibilityRole="button"
           accessibilityLabel={`Remove ${label ?? ""}`}
         >
-          <Ionicons name="close-circle" size={16} color={colors.foregroundMuted} />
+          <Ionicons name="close-circle" size={16} color={colors.onSurfaceVariant} />
         </Pressable>
       )}
     </Pressable>

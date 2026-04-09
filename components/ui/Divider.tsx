@@ -6,5 +6,5 @@ interface DividerProps {
 }
 
 export default function Divider({ className = "" }: DividerProps) {
-  return <View className={`h-px bg-border ${className}`} />;
+  return <View className={`h-px bg-outline-variant ${className}`} />;
 }

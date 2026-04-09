@@ -36,12 +36,12 @@ const TextInput = forwardRef<RNTextInput, TextInputProps>(
     const [passwordVisible, setPasswordVisible] = useState(false);
 
     const borderClass = error
-      ? "border-danger"
+      ? "border-error"
       : focused
-        ? "border-border-focused"
-        : "border-border";
+        ? "border-primary"
+        : "border-outline-variant";
 
-    const bgClass = focused ? "bg-input-focused" : "bg-background-input";
+    const bgClass = focused ? "bg-glass" : "bg-glass";
 
     return (
       <View className={`my-1.5 ${containerClassName}`}>
@@ -51,12 +51,12 @@ const TextInput = forwardRef<RNTextInput, TextInputProps>(
           </Text>
         )}
         <View
-          className={`flex-row items-center rounded-md border ${borderClass} ${bgClass} px-3`}
+          className={`flex-row items-center rounded-xl border ${borderClass} ${bgClass} px-3`}
         >
           <RNTextInput
             ref={ref}
-            className={`flex-1 py-3 text-sm text-foreground ${className}`}
-            placeholderTextColor={colors.placeholder}
+            className={`flex-1 py-3 text-sm font-body text-on-surface ${className}`}
+            placeholderTextColor={colors.outline}
             secureTextEntry={secureTextEntry && !passwordVisible}
             onFocus={(e) => {
               setFocused(true);
@@ -80,13 +80,13 @@ const TextInput = forwardRef<RNTextInput, TextInputProps>(
               <Ionicons
                 name={passwordVisible ? "eye-off-outline" : "eye-outline"}
                 size={20}
-                color={colors.foregroundMuted}
+                color={colors.onSurfaceVariant}
               />
             </Pressable>
           )}
         </View>
         {error && errorMessage && (
-          <Text variant="body-sm" className="mt-1 ml-1 text-danger">
+          <Text variant="body-sm" className="mt-1 ml-1 text-error">
             {errorMessage}
           </Text>
         )}

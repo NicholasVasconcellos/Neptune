@@ -11,7 +11,7 @@
     "splash": {
       "image": "./assets/neptune-logo-no-bg.png",
       "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
+      "backgroundColor": "#0a141c"
     },
     "ios": {
       "supportsTablet": true,
@@ -20,7 +20,7 @@
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/neptune-logo-no-bg.png",
-        "backgroundColor": "#ffffff"
+        "backgroundColor": "#0a141c"
       },
       "edgeToEdgeEnabled": true,
       "package": "com.neptuneswim.app"

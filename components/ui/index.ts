@@ -13,3 +13,4 @@ export { default as Modal } from "./Modal";
 export { default as SearchBar } from "./SearchBar";
 export { default as SegmentedControl } from "./SegmentedControl";
 export { default as Snackbar } from "./Snackbar";
+export { default as BottomSheetPicker } from "./BottomSheetPicker";

@@ -20,20 +20,20 @@ export default function SearchBar({
 
   return (
     <View
-      className={`flex-row items-center gap-2 rounded-lg bg-background-input border border-border px-3 py-2 m-3 ${className}`}
+      className={`flex-row items-center gap-2 rounded-2xl bg-glass border border-glass-border px-3 py-2 m-3 ${className}`}
     >
       <Ionicons
         name="search-outline"
         size={20}
-        color={colors.foregroundMuted}
+        color={colors.onSurfaceVariant}
       />
       <TextInput
         value={value}
         onChangeText={onChangeText}
         placeholder={placeholder}
-        placeholderTextColor={colors.placeholder}
+        placeholderTextColor={colors.outline}
         accessibilityLabel={placeholder}
-        className="flex-1 text-sm text-foreground py-1"
+        className="flex-1 text-sm font-body text-on-surface py-1"
       />
       {value.length > 0 && (
         <Pressable
@@ -45,7 +45,7 @@ export default function SearchBar({
           <Ionicons
             name="close-circle"
             size={18}
-            color={colors.foregroundMuted}
+            color={colors.onSurfaceVariant}
           />
         </Pressable>
       )}

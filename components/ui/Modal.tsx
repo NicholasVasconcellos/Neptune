@@ -49,8 +49,8 @@ export default function Modal({
           }}
         />
         <View
-          className={`rounded-2xl p-4 max-h-[85%] ${className}`}
-          style={{ backgroundColor: colors.backgroundModal }}
+          className={`rounded-3xl p-4 max-h-[85%] border border-glass-border ${className}`}
+          style={{ backgroundColor: colors.surfaceContainerHigh }}
           // Prevent taps inside the card from propagating to the backdrop
           onStartShouldSetResponder={() => true}
         >
@@ -66,7 +66,7 @@ export default function Modal({
                 <Ionicons
                   name="close"
                   size={24}
-                  color={colors.foreground}
+                  color={colors.onSurface}
                 />
               </Pressable>
             </View>

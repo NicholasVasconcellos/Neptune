@@ -167,7 +167,7 @@ export default function AthleteForm({ onSuccess }: { onSuccess?: (msg: string) =
           onSelect={handleTeamSelect}
         />
         {!!teamError && (
-          <Text variant="body-sm" className="text-danger ml-1">
+          <Text variant="body-sm" className="text-error ml-1">
             {teamError}
           </Text>
         )}

@@ -41,7 +41,7 @@ export default function ButtonGrid({
           <Pressable
             key={tableName}
             onPress={() => handlePress(tableName)}
-            className={`w-[30%] aspect-square rounded-md items-center justify-center gap-sm border-2 bg-background-card ${
+            className={`w-[30%] aspect-square rounded-md items-center justify-center gap-sm border-2 bg-surface-container ${
               isSelected ? "border-primary" : "border-transparent"
             }`}
             style={({ pressed }) => (pressed ? { opacity: 0.5 } : undefined)}
@@ -51,14 +51,14 @@ export default function ButtonGrid({
                 <IconComponent
                   name={metadata.icon as any}
                   size={28}
-                  color={isSelected ? colors.primary : colors.foreground}
+                  color={isSelected ? colors.primary : colors.onSurface}
                 />
               </View>
               <Text
                 variant="body"
                 numberOfLines={1}
                 className={`text-base font-semibold ${
-                  isSelected ? "text-primary" : "text-foreground"
+                  isSelected ? "text-primary" : "text-on-surface"
                 }`}
               >
                 {metadata.label}

@@ -23,7 +23,7 @@ export default function SegmentedControl({
   return (
     <View
       accessibilityRole="tablist"
-      className={`flex-row rounded-lg bg-background-secondary overflow-hidden border border-border ${className}`}
+      className={`flex-row rounded-lg bg-surface-container overflow-hidden border border-outline-variant ${className}`}
     >
       {options.map((option) => {
         const isActive = selected === option.value;
@@ -34,13 +34,13 @@ export default function SegmentedControl({
             accessibilityRole="tab"
             accessibilityState={{ selected: isActive }}
             className={`flex-1 items-center py-2.5 px-3 ${
-              isActive ? "bg-unit-active" : ""
+              isActive ? "bg-primary/20" : ""
             }`}
           >
             <Text
               variant="body-sm"
               className={`font-medium ${
-                isActive ? "text-primary" : "text-foreground-muted"
+                isActive ? "text-primary" : "text-on-surface-variant"
               }`}
             >
               {option.label}

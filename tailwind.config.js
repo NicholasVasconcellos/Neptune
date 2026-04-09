@@ -5,51 +5,60 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        // Brand / static colors
-        primary: { DEFAULT: "#4fc3f7", dark: "#0288d1" },
-        success: "#00c853",
-        danger: "#ff5252",
-        warning: "#cc475a",
-
-        // Semantic colors via CSS custom properties (auto-switch dark/light)
-        background: {
-          DEFAULT: "var(--color-background)",
-          secondary: "var(--color-background-secondary)",
-          card: "var(--color-background-card)",
-          modal: "var(--color-background-modal)",
-          input: "var(--color-background-input)",
-          suggestion: "var(--color-background-suggestion)",
+        primary: {
+          DEFAULT: "var(--color-primary)",
+          container: "var(--color-primary-container)",
         },
-        surface: "var(--color-surface)",
-        foreground: {
-          DEFAULT: "var(--color-foreground)",
-          secondary: "var(--color-foreground-secondary)",
-          muted: "var(--color-foreground-muted)",
-          disabled: "var(--color-foreground-disabled)",
+        "on-primary": {
+          DEFAULT: "var(--color-on-primary)",
+          container: "var(--color-on-primary-container)",
         },
-        placeholder: "var(--color-placeholder)",
-        border: {
-          DEFAULT: "var(--color-border)",
-          light: "var(--color-border-light)",
-          focused: "#4fc3f7",
+        secondary: {
+          DEFAULT: "var(--color-secondary)",
+          container: "var(--color-secondary-container)",
         },
-        nav: "var(--color-nav)",
-        icon: {
-          DEFAULT: "var(--color-icon)",
-          focused: "var(--color-icon-focused)",
+        background: "var(--color-background)",
+        "on-background": "var(--color-on-background)",
+        surface: {
+          DEFAULT: "var(--color-surface)",
+          container: "var(--color-surface-container)",
+          "container-high": "var(--color-surface-container-high)",
+          "container-highest": "var(--color-surface-container-highest)",
         },
-        ui: "var(--color-ui)",
-        "danger-light": "var(--color-danger-light)",
-        "danger-bg": "var(--color-danger-bg)",
-        "input-focused": "var(--color-input-focused)",
-        "unit-active": "var(--color-unit-active)",
+        "on-surface": {
+          DEFAULT: "var(--color-on-surface)",
+          variant: "var(--color-on-surface-variant)",
+        },
+        outline: {
+          DEFAULT: "var(--color-outline)",
+          variant: "var(--color-outline-variant)",
+        },
+        error: {
+          DEFAULT: "var(--color-error)",
+          container: "var(--color-error-container)",
+        },
+        "on-error": "var(--color-on-error)",
         overlay: "var(--color-overlay)",
-        "on-primary": "var(--color-on-primary)",
+        glass: {
+          DEFAULT: "var(--color-glass)",
+          border: "var(--color-glass-border)",
+        },
+        success: "#00c853",
       },
       borderRadius: {
-        sm: "10px",
+        sm: "8px",
         md: "12px",
         lg: "16px",
+        xl: "24px",
+        "2xl": "28px",
+        "3xl": "32px",
+      },
+      fontFamily: {
+        headline: ["SpaceGrotesk_700Bold"],
+        body: ["Manrope_400Regular"],
+        "body-medium": ["Manrope_500Medium"],
+        "body-semibold": ["Manrope_600SemiBold"],
+        "body-bold": ["Manrope_700Bold"],
       },
       spacing: {
         xs: "4px",
