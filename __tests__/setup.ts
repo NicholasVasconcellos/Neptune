@@ -139,3 +139,13 @@ console.warn = (...args: any[]) => {
   }
   originalWarn(...args);
 };
+
+// ---------------------------------------------------------------------------
+// Mock: react-native-worklets / reanimated (native part not present in Jest)
+// ---------------------------------------------------------------------------
+jest.mock("react-native-worklets", () =>
+  require("react-native-worklets/lib/module/mock"),
+);
+jest.mock("react-native-reanimated", () =>
+  require("react-native-reanimated/mock"),
+);
